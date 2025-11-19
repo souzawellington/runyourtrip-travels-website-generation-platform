@@ -1,21 +1,23 @@
 {
     "compilerOptions": {
         "target": "ES2020",
-        "module": "CommonJS",
+        "module": "NodeNext",
         "lib": [
             "ES2020"
         ],
         "outDir": "./dist",
-        "rootDir": ".",
         "strict": true,
         "esModuleInterop": true,
         "skipLibCheck": true,
         "forceConsistentCasingInFileNames": true,
-        "moduleResolution": "node",
-        "resolveJsonModule": true
+        "moduleResolution": "NodeNext",
+        "resolveJsonModule": true,
+        "allowImportingTsExtensions": true,
+        "noEmit": true
     },
     "include": [
-        "**/*.ts"
+        "**/*.ts",
+        "../shared/**/*.ts"
     ],
     "exclude": [
         "node_modules"
