@@ -1,6 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
+import path from "path";
 import { registerRoutes } from "./routes.ts";
-import { log } from "./vite";
+import { log } from "./vite.ts";
 
 const app = express();
 app.use(express.json());
@@ -49,14 +50,14 @@ app.use((req, res, next) => {
 
     // Import vite setup after routes to ensure API routes are registered first
     if (app.get("env") === "development") {
-        const { setupVite } = await import("./vite");
+        const { setupVite } = await import("./vite.ts");
         await setupVite(app, server);
     } else {
         // Serve static files in production
-        // app.use(express.static("dist/public"));
-        // app.get("*", (_req, res) => {
-        //   res.sendFile(path.resolve("dist/public/index.html"));
-        // });
+        app.use(express.static("dist/public"));
+        app.get("*", (_req, res) => {
+            res.sendFile(path.resolve("dist/public/index.html"));
+        });
     }
 
     const PORT = process.env.PORT || 5000;

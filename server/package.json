@@ -5,7 +5,7 @@
     "type": "module",
     "main": "index.ts",
     "scripts": {
-        "start": "tsx index.ts",
+        "start": "node dist/index.js",
         "dev": "tsx watch index.ts",
         "build": "esbuild index.ts --platform=node --packages=external --bundle --outfile=dist/index.js",
         "db:push": "drizzle-kit push:pg",
