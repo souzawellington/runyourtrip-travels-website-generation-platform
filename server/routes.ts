@@ -1,8 +1,8 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { db } from "./db";
-import { users, trips, tripPlaces, insertUserSchema, insertTripSchema, insertTripPlaceSchema } from "../shared/schema";
-import { setupAuth } from "./auth";
+import { db } from "./db.js";
+import { users, trips, tripPlaces, insertUserSchema, insertTripSchema, insertTripPlaceSchema } from "../shared/schema.js";
+import { setupAuth } from "./auth.js";
 import { eq, desc } from "drizzle-orm";
 
 export function registerRoutes(app: Express): Server {

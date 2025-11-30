@@ -1,41 +1,44 @@
-import { pgTable, text, serial, integer, timestamp, jsonb, doublePrecision } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
-export const users = pgTable("users", {
-    id: serial("id").primaryKey(),
-    email: text("email").notNull().unique(),
-    name: text("name"),
-    avatar: text("avatar"),
-    plan: text("plan").default("free"),
-    googleId: text("google_id"),
-    createdAt: timestamp("created_at").defaultNow(),
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.selectTripPlaceSchema = exports.insertTripPlaceSchema = exports.selectTripSchema = exports.insertTripSchema = exports.selectUserSchema = exports.insertUserSchema = exports.tripPlaces = exports.trips = exports.users = void 0;
+const pg_core_1 = require("drizzle-orm/pg-core");
+const drizzle_zod_1 = require("drizzle-zod");
+exports.users = (0, pg_core_1.pgTable)("users", {
+    id: (0, pg_core_1.serial)("id").primaryKey(),
+    email: (0, pg_core_1.text)("email").notNull().unique(),
+    name: (0, pg_core_1.text)("name"),
+    avatar: (0, pg_core_1.text)("avatar"),
+    plan: (0, pg_core_1.text)("plan").default("free"),
+    googleId: (0, pg_core_1.text)("google_id"),
+    createdAt: (0, pg_core_1.timestamp)("created_at").defaultNow(),
 });
-export const trips = pgTable("trips", {
-    id: serial("id").primaryKey(),
-    userId: integer("user_id").notNull(),
-    title: text("title").notNull(),
-    destinations: jsonb("destinations").$type(),
-    startDate: timestamp("start_date"),
-    endDate: timestamp("end_date"),
-    budget: integer("budget"),
-    visibility: text("visibility").default("private"),
-    status: text("status").default("planning"),
-    createdAt: timestamp("created_at").defaultNow(),
+exports.trips = (0, pg_core_1.pgTable)("trips", {
+    id: (0, pg_core_1.serial)("id").primaryKey(),
+    userId: (0, pg_core_1.integer)("user_id").notNull(),
+    title: (0, pg_core_1.text)("title").notNull(),
+    destinations: (0, pg_core_1.jsonb)("destinations").$type(),
+    startDate: (0, pg_core_1.timestamp)("start_date"),
+    endDate: (0, pg_core_1.timestamp)("end_date"),
+    budget: (0, pg_core_1.integer)("budget"),
+    visibility: (0, pg_core_1.text)("visibility").default("private"),
+    status: (0, pg_core_1.text)("status").default("planning"),
+    createdAt: (0, pg_core_1.timestamp)("created_at").defaultNow(),
 });
-export const tripPlaces = pgTable("trip_places", {
-    id: serial("id").primaryKey(),
-    tripId: integer("trip_id").notNull(),
-    placeId: text("place_id").notNull(),
-    name: text("name").notNull(),
-    address: text("address"),
-    lat: doublePrecision("lat"),
-    lng: doublePrecision("lng"),
-    notes: text("notes"),
-    visitDate: timestamp("visit_date"),
-    order: integer("order").default(0),
+exports.tripPlaces = (0, pg_core_1.pgTable)("trip_places", {
+    id: (0, pg_core_1.serial)("id").primaryKey(),
+    tripId: (0, pg_core_1.integer)("trip_id").notNull(),
+    placeId: (0, pg_core_1.text)("place_id").notNull(),
+    name: (0, pg_core_1.text)("name").notNull(),
+    address: (0, pg_core_1.text)("address"),
+    lat: (0, pg_core_1.doublePrecision)("lat"),
+    lng: (0, pg_core_1.doublePrecision)("lng"),
+    notes: (0, pg_core_1.text)("notes"),
+    visitDate: (0, pg_core_1.timestamp)("visit_date"),
+    order: (0, pg_core_1.integer)("order").default(0),
 });
-export const insertUserSchema = createInsertSchema(users);
-export const selectUserSchema = createInsertSchema(users);
-export const insertTripSchema = createInsertSchema(trips);
-export const selectTripSchema = createInsertSchema(trips);
-export const insertTripPlaceSchema = createInsertSchema(tripPlaces);
-export const selectTripPlaceSchema = createInsertSchema(tripPlaces);
+exports.insertUserSchema = (0, drizzle_zod_1.createInsertSchema)(exports.users);
+exports.selectUserSchema = (0, drizzle_zod_1.createInsertSchema)(exports.users);
+exports.insertTripSchema = (0, drizzle_zod_1.createInsertSchema)(exports.trips);
+exports.selectTripSchema = (0, drizzle_zod_1.createInsertSchema)(exports.trips);
+exports.insertTripPlaceSchema = (0, drizzle_zod_1.createInsertSchema)(exports.tripPlaces);
+exports.selectTripPlaceSchema = (0, drizzle_zod_1.createInsertSchema)(exports.tripPlaces);

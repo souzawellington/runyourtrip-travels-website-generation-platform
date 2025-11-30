@@ -3,8 +3,8 @@ import { Strategy as LocalStrategy } from "passport-local";
 import { type Express } from "express";
 import session from "express-session";
 import createMemoryStore from "memorystore";
-import { users, type User } from "../shared/schema";
-import { db } from "./db";
+import { users, type User } from "../shared/schema.js";
+import { db } from "./db.js";
 import { eq } from "drizzle-orm";
 
 export function setupAuth(app: Express) {
