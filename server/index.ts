@@ -1,7 +1,7 @@
 import express, { type Request, Response, NextFunction } from "express";
 import path from "path";
-import { registerRoutes } from "./routes.ts";
-import { log } from "./vite.ts";
+import { registerRoutes } from "./routes";
+import { log } from "./vite";
 
 const app = express();
 app.use(express.json());
@@ -50,7 +50,7 @@ app.use((req, res, next) => {
 
     // Import vite setup after routes to ensure API routes are registered first
     if (app.get("env") === "development") {
-        const { setupVite } = await import("./vite.ts");
+        const { setupVite } = await import("./vite");
         await setupVite(app, server);
     } else {
         // Serve static files in production

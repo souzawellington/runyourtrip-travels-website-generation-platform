@@ -8,7 +8,7 @@ if (!process.env.DATABASE_URL) {
 }
 
 export default defineConfig({
-    schema: "../shared/schema.ts",
+    schema: "../shared/schema",
     out: "./migrations",
     driver: "pg",
     dbCredentials: {
